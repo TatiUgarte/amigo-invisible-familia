@@ -1,6 +1,14 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Amigo Invisible</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Sorteo de Amigo Invisible para cinco personas, pensado para usar desde el celular. Cada participante elige su nombre en una lista, toca un botón y descubre a quién le toca regalar, sin ver los resultados de los demás. Fondo claro con detalles en rojo y verde oscuro, estética navideña sutil. También conocido como amigo secreto o secret santa.">
+<meta name="description" content="Sorteo de Amigo Invisible: elegí tu nombre y descubrí a quién le toca tu regalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 <style>
 /* Layout: una sola columna angosta centrada, una guirnalda fina arriba, tarjeta con el selector y el avance debajo. */
 :root {
@@ -15,9 +23,10 @@
   --green-soft: #E2EEE6;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --bg: #0F1A14;
     --surface: #16251D;
     --fg: #EAF1EC;
@@ -30,40 +39,40 @@
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #0F1A14;
-  --surface: #16251D;
-  --fg: #EAF1EC;
-  --muted: #A2B5A9;
-  --line: #2A3D32;
-  --red: #F07A70;
-  --on-red: #240D0B;
-  --green: #86C9A3;
-  --green-soft: #1F3629;
-  color-scheme: dark;
-}
 
 * { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
-  padding-block: 0 40px;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  min-height: 100vh;
+  overflow-x: hidden;
 }
+[hidden] { display: none !important; }
 .garland {
   height: 12px;
-  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
   background:
     radial-gradient(circle at 6px 6px, var(--red) 3.5px, transparent 4px) 0 0 / 28px 12px repeat-x,
     radial-gradient(circle at 6px 6px, var(--green) 3.5px, transparent 4px) 14px 0 / 28px 12px repeat-x;
   opacity: .9;
 }
-main { max-width: 440px; margin: 0 auto; min-width: 0; }
+main { width: 100%; max-width: 440px; margin: 0 auto; min-width: 0; }
 
 header { text-align: center; padding: 36px 0 24px; }
 h1 {
@@ -84,6 +93,7 @@ h1 {
   padding: 22px 18px;
   display: grid;
   gap: 16px;
+  min-width: 0;
 }
 label.field { font-weight: 600; font-size: .95rem; }
 .select-wrap { position: relative; margin-top: 8px; }
@@ -173,6 +183,7 @@ select:focus-visible, button:focus-visible {
   opacity: 0;
   animation: unveil 1s .9s cubic-bezier(.2,.7,.2,1) forwards;
 }
+.friend:focus { outline: none; }
 .result .note, .result .btn { opacity: 0; animation: rise .6s 1.9s ease forwards; }
 .result .note { margin-bottom: 22px; }
 .confetti { position: absolute; inset: 0; pointer-events: none; }
@@ -208,7 +219,8 @@ select:focus-visible, button:focus-visible {
 .confirm .row { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
 .confirm .btn { min-height: 52px; font-size: 16px; }
 </style>
-
+</head>
+<body>
 <div class="garland" aria-hidden="true"></div>
 <main>
   <header>
@@ -240,7 +252,7 @@ select:focus-visible, button:focus-visible {
     <div class="reset-zone">
       <button id="resetOpen" class="link-btn" type="button">Reiniciar sorteo</button>
       <div id="confirm" class="confirm" hidden>
-        <p><strong>¿Empezar un sorteo nuevo?</strong> Se borra la asignación actual y los cinco vuelven a poder participar.</p>
+        <p><strong>¿Empezar un sorteo nuevo?</strong> Se borra la asignación actual y todos vuelven a poder participar.</p>
         <div class="row">
           <button id="resetNo" class="btn green" type="button">Cancelar</button>
           <button id="resetYes" class="btn ghost" type="button">Sí, reiniciar</button>
@@ -258,83 +270,60 @@ select:focus-visible, button:focus-visible {
   </section>
 </main>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 <script>
 (function () {
-  var NAMES = ["Juan", "Lu", "Yaya", "Alicia", "Tati"];
-  var db = null, estado = null, loaded = false, busy = false, failed = false, sig = "";
-  var holder = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  var NAMES = [], rev = {}, loaded = false, busy = false, failed = false, sig = "", statusKind = "";
   var $ = function (id) { return document.getElementById(id); };
   var sel = $("who"), btn = $("reveal"), statusEl = $("status");
 
-  function setStatus(msg, ok) {
+  function setStatus(msg, kind) {
     statusEl.textContent = msg || "";
-    statusEl.className = "status" + (ok ? " ok" : "");
-  }
-  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function rand(k) {
-    var b = new Uint32Array(1), lim = Math.floor(4294967296 / k) * k, x;
-    do { crypto.getRandomValues(b); x = b[0]; } while (x >= lim);
-    return x % k;
-  }
-  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-
-  // Una sola distribución completa: permutación sin puntos fijos (nadie se toca a sí mismo).
-  function makePares() {
-    var n = NAMES.length, p, ok;
-    do {
-      p = []; for (var i = 0; i < n; i++) p.push(i);
-      for (var j = n - 1; j > 0; j--) { var k = rand(j + 1), t = p[j]; p[j] = p[k]; p[k] = t; }
-      ok = p.every(function (v, i) { return v !== i; });
-    } while (!ok);
-    var pares = {};
-    NAMES.forEach(function (name, i) { pares[name] = NAMES[p[i]]; });
-    return pares;
+    statusEl.className = "status" + (kind === "ok" ? " ok" : "");
+    statusKind = msg ? (kind || "") : "";
   }
 
-  // Un participante a la vez: evita dos sorteos distintos o dos revelaciones del mismo nombre.
-  async function withLock(fn) {
-    var lock = db.doc("sorteo/cerrojo");
-    for (var i = 0; i < 10; i++) {
-      var r = await lock.acquire({ holder: holder, ttlMs: 4000 });
-      if (r.acquired) return await fn();
-      await sleep(600 + Math.random() * 600);
+  // Todo el sorteo vive en el servidor (api/sorteo.js); acá solo se pide el estado y el propio resultado.
+  async function api(method, body) {
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 15000);
+    try {
+      var r = await fetch("/api/sorteo", {
+        method: method,
+        headers: body ? { "Content-Type": "application/json" } : undefined,
+        body: body ? JSON.stringify(body) : undefined,
+        cache: "no-store",
+        signal: ctl.signal
+      });
+      var data = null;
+      try { data = await r.json(); } catch (e) {}
+      if (!r.ok) throw { status: r.status, code: (data && data.error) || "servidor" };
+      return data;
+    } finally { clearTimeout(t); }
+  }
+
+  async function refresh() {
+    try {
+      var d = await api("GET");
+      NAMES = d.nombres || [];
+      rev = {};
+      (d.reveladas || []).forEach(function (n) { rev[n] = true; });
+      loaded = true; failed = false;
+      if (statusKind === "net") setStatus("");
+    } catch (e) {
+      if (!loaded) failed = true;
+      if (e && e.code === "sin_base") setStatus("El sorteo todavía no está configurado en el servidor.", "net");
+      else if (!loaded) setStatus("No se pudo conectar con el sorteo. Reintentando…", "net");
     }
-    throw { code: "ocupado" };
-  }
-
-  async function revelar(name) {
-    return withLock(async function () {
-      var eRef = db.doc("sorteo/estado"), aRef = db.doc("sorteo/asignacion");
-      var es = await eRef.get(), e = es.exists ? es.data() : null;
-      if (!e) { e = { ronda: newId(), reveladas: {} }; await eRef.set(e); }
-      if (e.reveladas && e.reveladas[name]) throw { code: "ya" };
-      var as = await aRef.get(), a = as.exists ? as.data() : null;
-      if (!a || a.ronda !== e.ronda || !a.pares) {
-        a = { ronda: e.ronda, pares: makePares() };
-        await aRef.set(a);
-      }
-      var m = {}; m[name] = true;
-      await eRef.update({ reveladas: m });
-      return a.pares[name];
-    });
-  }
-
-  async function reiniciar() {
-    return withLock(async function () {
-      await db.doc("sorteo/asignacion").delete();
-      await db.doc("sorteo/estado").set({ ronda: newId(), reveladas: {} });
-    });
+    render();
   }
 
   function render() {
-    var rev = (estado && estado.reveladas) || {};
     var done = NAMES.filter(function (n) { return rev[n]; });
     $("count").textContent = loaded ? done.length + " de " + NAMES.length : (failed ? "Sin conexión" : "…");
-    $("bar").style.width = loaded ? (done.length / NAMES.length * 100) + "%" : "0%";
+    $("bar").style.width = loaded && NAMES.length ? (done.length / NAMES.length * 100) + "%" : "0%";
 
     var chips = $("chips");
-    var chipSig = loaded ? done.join("|") : "x";
+    var chipSig = NAMES.join(",") + "#" + done.join("|");
     if (chips.getAttribute("data-sig") !== chipSig) {
       chips.setAttribute("data-sig", chipSig);
       chips.textContent = "";
@@ -346,7 +335,7 @@ select:focus-visible, button:focus-visible {
       });
     }
 
-    var s = (loaded ? "1" : "0") + done.join("|");
+    var s = (loaded ? "1" : "0") + NAMES.join(",") + "#" + done.join("|");
     if (s !== sig) {
       sig = s;
       var keep = sel.value;
@@ -366,8 +355,8 @@ select:focus-visible, button:focus-visible {
     sel.disabled = !loaded || busy;
     btn.disabled = !loaded || busy || !sel.value || !!rev[sel.value];
     btn.textContent = busy ? "Sorteando…" : "Revelar mi amigo invisible";
-    if (loaded && done.length === NAMES.length && !busy && !statusEl.textContent) {
-      setStatus("Los cinco ya descubrieron a su amigo invisible.", true);
+    if (loaded && NAMES.length && done.length === NAMES.length && !busy && !statusEl.textContent) {
+      setStatus("Todos ya descubrieron a su amigo invisible.", "ok");
     }
   }
 
@@ -397,21 +386,21 @@ select:focus-visible, button:focus-visible {
     $("home").hidden = false;
     sel.value = "";
     setStatus("");
-    render();
+    refresh();
   }
 
   async function onReveal() {
     var name = sel.value;
-    if (!name || busy || !db) return;
+    if (!name || busy) return;
     busy = true; setStatus(""); render();
     try {
-      var to = await revelar(name);
-      showResult(to);
+      var d = await api("POST", { accion: "revelar", nombre: name });
+      rev[name] = true;
+      showResult(d.amigo);
     } catch (e) {
       var c = e && e.code;
-      if (c === "ya") setStatus("Ese nombre ya reveló su resultado.");
-      else if (c === "ocupado") setStatus("Alguien más está sorteando justo ahora. Probá de nuevo en unos segundos.");
-      else if (c === "invalid_argument") setStatus("No tenés permiso para participar. Pedile a quien armó la página que te comparta con permiso de colaborador.");
+      if (c === "ya") { rev[name] = true; setStatus("Ese nombre ya reveló su resultado."); }
+      else if (c === "sin_base") setStatus("El sorteo todavía no está configurado en el servidor.");
       else setStatus("No se pudo completar. Revisá tu conexión y probá de nuevo.");
     } finally {
       busy = false; render();
@@ -419,16 +408,14 @@ select:focus-visible, button:focus-visible {
   }
 
   async function onReset() {
-    if (busy || !db) return;
+    if (busy) return;
     busy = true; $("confirm").hidden = true; setStatus(""); render();
     try {
-      await reiniciar();
-      setStatus("Sorteo reiniciado. Los cinco pueden volver a participar.", true);
+      await api("POST", { accion: "reiniciar" });
+      rev = {};
+      setStatus("Sorteo reiniciado. Todos pueden volver a participar.", "ok");
     } catch (e) {
-      var c = e && e.code;
-      setStatus(c === "invalid_argument"
-        ? "No tenés permiso para reiniciar el sorteo."
-        : "No se pudo reiniciar. Probá de nuevo.");
+      setStatus("No se pudo reiniciar. Probá de nuevo.");
     } finally {
       busy = false; render();
     }
@@ -441,32 +428,17 @@ select:focus-visible, button:focus-visible {
   $("resetNo").addEventListener("click", function () { $("confirm").hidden = true; });
   $("resetYes").addEventListener("click", onReset);
 
+  // Mantiene el avance al día entre los celulares sin recargar.
+  setInterval(function () {
+    if (!document.hidden && !busy && $("result").hidden) refresh();
+  }, 8000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !busy && $("result").hidden) refresh();
+  });
+
   render();
-
-  var timer = setTimeout(function () {
-    if (!loaded) setStatus("Todavía no se puede conectar con el sorteo. Revisá tu conexión.");
-  }, 10000);
-
-  (async function start() {
-    try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
-    if (!db) {
-      failed = true; clearTimeout(timer);
-      setStatus("Abrí el enlace desde Claude con tu cuenta para participar.");
-      render();
-      return;
-    }
-    db.doc("sorteo/estado").onSnapshot(function (snap) {
-      estado = snap.exists ? snap.data() : { reveladas: {} };
-      if (!snap.metadata.fromCache || snap.exists) {
-        loaded = true; clearTimeout(timer);
-        if (statusEl.textContent.indexOf("Todavía no se puede") === 0) setStatus("");
-      }
-      render();
-    }, function () {
-      failed = true; clearTimeout(timer);
-      setStatus("Se perdió la conexión con el sorteo. Recargá la página.");
-      render();
-    });
-  })();
+  refresh();
 })();
 </script>
+</body>
+</html>
