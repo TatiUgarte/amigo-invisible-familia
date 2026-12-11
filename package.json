@@ -3,5 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "Sorteo de Amigo Invisible con persistencia compartida",
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "redis": "^4.7.0"
+  }
 }
