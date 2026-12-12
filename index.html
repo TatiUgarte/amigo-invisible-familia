@@ -74,7 +74,7 @@ body {
 }
 main { width: 100%; max-width: 440px; margin: 0 auto; min-width: 0; }
 
-header { text-align: center; padding: 36px 0 24px; }
+header { text-align: center; padding: 28px 0 10px; }
 h1 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -86,6 +86,10 @@ h1 {
 }
 .lead { margin: 0; color: var(--muted); text-wrap: balance; }
 
+.pets-wrap { padding: 0 12px; margin-bottom: -1px; }
+.pets { display: block; width: 100%; height: auto; }
+.pets .o { stroke: #3B2A24; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.pets .t { stroke: #3B2A24; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -120,7 +124,24 @@ select {
   border: 1.5px solid var(--line);
   border-radius: 14px;
 }
-select:focus-visible, button:focus-visible {
+.input {
+  width: 100%;
+  height: 58px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+.input.pin { font-size: 24px; letter-spacing: .4em; text-align: center; padding-left: calc(18px + .4em); }
+.input.pin::placeholder { letter-spacing: normal; font-size: 16px; color: var(--muted); }
+.input.masked { -webkit-text-security: disc; }
+.input-wrap { margin-top: 8px; }
+.reset-msg { margin: 0; min-height: 0; font-size: .92rem; color: var(--red); }
+.reset-msg:empty { display: none; }
+select:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 2px;
 }
@@ -228,6 +249,105 @@ select:focus-visible, button:focus-visible {
     <p class="lead">Elegí tu nombre, tocá el botón y descubrí a quién le toca tu regalo.</p>
   </header>
 
+  <div class="pets-wrap">
+    <svg class="pets" viewBox="0 0 427 118" role="img" aria-label="Seis mascotas dibujadas con gorrito navideño: un golden, un labrador negro, dos gatitos grises, un gatito naranja y uno gris claro con rayas">
+      <defs><linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9483B"/><stop offset="1" stop-color="#B3261E"/></linearGradient><filter id="sticker" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 16 -1.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="f_golden" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#F8CF8A"/><stop offset="1" stop-color="#DD9A44"/></radialGradient><radialGradient id="f_gris1" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#BFC6CD"/><stop offset="1" stop-color="#8E97A1"/></radialGradient><radialGradient id="f_naranja" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#FFC17A"/><stop offset="1" stop-color="#EE8A2C"/></radialGradient><radialGradient id="f_rayado" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#E6EAEE"/><stop offset="1" stop-color="#B5BCC5"/></radialGradient><radialGradient id="f_gris2" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#A0A8B2"/><stop offset="1" stop-color="#5E666F"/></radialGradient><radialGradient id="f_labrador" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#585863"/><stop offset="1" stop-color="#2A2A30"/></radialGradient><g id="hat">
+      <path class="o" fill="url(#gRed)" d="M-36 -3C-40 -26 -22 -50 6 -52C26 -53 44 -40 52 -22C40 -28 34 -16 36 -3Z"/>
+      <path fill="#8E1B14" opacity=".35" d="M25 -6C25 -18 33 -26 46 -26C36 -24 33 -14 36 -3Z"/>
+      <path fill="none" stroke="#F58B7E" stroke-width="3.2" stroke-linecap="round" opacity=".9" d="M-30 -12C-31 -28 -17 -42 0 -47"/>
+      <circle class="o" cx="-36" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="-24" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="-12" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="0" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="12" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="24" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="36" cy="0" r="8.2" fill="#fff"/><circle class="o" cx="-42" cy="-1" r="7.5" fill="#fff"/><circle class="o" cx="42" cy="-1" r="7.5" fill="#fff"/><rect class="o" x="-42" y="-9" width="84" height="12" rx="6" fill="#fff"/><circle cx="-36" cy="0" r="8.2" fill="#fff"/><circle cx="-24" cy="0" r="8.2" fill="#fff"/><circle cx="-12" cy="0" r="8.2" fill="#fff"/><circle cx="0" cy="0" r="8.2" fill="#fff"/><circle cx="12" cy="0" r="8.2" fill="#fff"/><circle cx="24" cy="0" r="8.2" fill="#fff"/><circle cx="36" cy="0" r="8.2" fill="#fff"/><circle cx="-42" cy="-1" r="7.5" fill="#fff"/><circle cx="42" cy="-1" r="7.5" fill="#fff"/><rect x="-42" y="-9" width="84" height="12" rx="6" fill="#fff"/><path d="M-41 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/><path d="M-29 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/><path d="M-17 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/><path d="M-5 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/><path d="M7 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/><path d="M19 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/><path d="M31 6 q5 4 10 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/>
+      <circle class="o" cx="52.0" cy="-22.0" r="7.9" fill="#fff"/><circle class="o" cx="58.8" cy="-22.0" r="4.6" fill="#fff"/><circle class="o" cx="56.3" cy="-16.7" r="4.6" fill="#fff"/><circle class="o" cx="50.5" cy="-15.4" r="4.6" fill="#fff"/><circle class="o" cx="45.9" cy="-19.0" r="4.6" fill="#fff"/><circle class="o" cx="45.9" cy="-25.0" r="4.6" fill="#fff"/><circle class="o" cx="50.5" cy="-28.6" r="4.6" fill="#fff"/><circle class="o" cx="56.3" cy="-27.3" r="4.6" fill="#fff"/><circle cx="52.0" cy="-22.0" r="7.9" fill="#fff"/><circle cx="58.8" cy="-22.0" r="4.6" fill="#fff"/><circle cx="56.3" cy="-16.7" r="4.6" fill="#fff"/><circle cx="50.5" cy="-15.4" r="4.6" fill="#fff"/><circle cx="45.9" cy="-19.0" r="4.6" fill="#fff"/><circle cx="45.9" cy="-25.0" r="4.6" fill="#fff"/><circle cx="50.5" cy="-28.6" r="4.6" fill="#fff"/><circle cx="56.3" cy="-27.3" r="4.6" fill="#fff"/><path d="M46.5 -17.1 q5.5 5.5 11.0 0" fill="none" stroke="#D3DDE6" stroke-width="2" stroke-linecap="round"/>
+    </g><g id="dogMouth"><path class="o" fill="#5A2630" d="M-15 3C-11 19 11 19 15 3C9 7-9 7-15 3Z"/><path fill="#F28B9B" d="M-8 10C-7 22 7 22 8 10C4 13-4 13-8 10Z"/><path fill="none" stroke="#D0667A" stroke-width="1.6" stroke-linecap="round" d="M0 13V18"/><path class="o" fill="none" d="M0 0V4M-15 3C-19 1-21-3-21-7M15 3C19 1 21-3 21-7"/></g></defs>
+      <g transform="translate(135 1) scale(0.76)" filter="url(#sticker)">
+    <path class="o" fill="url(#f_naranja)" d="M20 178C20 124 38 106 60 106C82 106 100 124 100 178Z"/>
+    
+    <path class="o" fill="#F9A04A" d="M27 66L19 20L57 44Z"/><path class="o" fill="#F9A04A" d="M93 66L101 20L63 44Z"/>
+    <path fill="#F9B7A8" d="M30 57L25 33L47 46Z"/><path fill="#F9B7A8" d="M90 57L95 33L73 46Z"/>
+    <path class="o" fill="#F9A04A" d="M29 80L15 87L30 96Z"/><path class="o" fill="#F9A04A" d="M91 80L105 87L90 96Z"/>
+    <path class="o" fill="url(#f_naranja)" d="M60 45C84 45 98 59 98 77C98 98 82 111 60 111C38 111 22 98 22 77C22 59 36 45 60 45Z"/>
+    <path fill="none" stroke="#C9680F" stroke-width="3" stroke-linecap="round" d="M27 76l9 2M26 84l10 0M93 76l-9 2M94 84l-10 0M60 52v7M52 53l2 6M68 53l-2 6"/>
+    <ellipse cx="52" cy="96" rx="10.5" ry="7.5" fill="#FFE6C4"/><ellipse cx="68" cy="96" rx="10.5" ry="7.5" fill="#FFE6C4"/>
+    <ellipse cx="32" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/><ellipse cx="88" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/>
+    <ellipse cx="45" cy="74" rx="7" ry="8" fill="#8CC56E" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="45" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="47.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="42.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/><ellipse cx="75" cy="74" rx="7" ry="8" fill="#8CC56E" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="75" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="77.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="72.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/>
+    <path class="t" fill="#F28B9B" d="M55 86Q60 83 65 86Q63 91 60 92Q57 91 55 86Z"/>
+    <path class="t" fill="none" d="M60 92V96M60 96Q54 102 48 97M60 96Q66 102 72 97"/>
+    <path class="t" fill="none" stroke-width="1.3" d="M38 98L19 95M38 102L18 105M82 98L101 95M82 102L102 105"/>
+    <use href="#hat" transform="translate(55 52) rotate(-9) scale(.66)"/></g><g transform="translate(201 1) scale(0.76)" filter="url(#sticker)">
+    <path class="o" fill="url(#f_rayado)" d="M20 178C20 124 38 106 60 106C82 106 100 124 100 178Z"/>
+    
+    <path class="o" fill="#CDD3DA" d="M27 66L19 20L57 44Z"/><path class="o" fill="#CDD3DA" d="M93 66L101 20L63 44Z"/>
+    <path fill="#F4B6BE" d="M30 57L25 33L47 46Z"/><path fill="#F4B6BE" d="M90 57L95 33L73 46Z"/>
+    <path class="o" fill="#CDD3DA" d="M29 80L15 87L30 96Z"/><path class="o" fill="#CDD3DA" d="M91 80L105 87L90 96Z"/>
+    <path class="o" fill="url(#f_rayado)" d="M60 45C84 45 98 59 98 77C98 98 82 111 60 111C38 111 22 98 22 77C22 59 36 45 60 45Z"/>
+    <path fill="none" stroke="#7C8590" stroke-width="3" stroke-linecap="round" d="M26 72l9 3M25 79l10 1M26 86l9-1M94 72l-9 3M95 79l-10 1M94 86l-9-1M60 52v7M51 53l2 6M69 53l-2 6"/><path fill="none" stroke="#7C8590" stroke-width="3" stroke-linecap="round" d="M40 112l-3 9M50 114l-1 9M70 114l1 9M80 112l3 9"/>
+    <ellipse cx="52" cy="96" rx="10.5" ry="7.5" fill="#FFFFFF"/><ellipse cx="68" cy="96" rx="10.5" ry="7.5" fill="#FFFFFF"/>
+    <ellipse cx="32" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/><ellipse cx="88" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/>
+    <ellipse cx="45" cy="74" rx="7" ry="8" fill="#6EB3DB" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="45" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="47.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="42.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/><ellipse cx="75" cy="74" rx="7" ry="8" fill="#6EB3DB" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="75" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="77.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="72.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/>
+    <path class="t" fill="#F28B9B" d="M55 86Q60 83 65 86Q63 91 60 92Q57 91 55 86Z"/>
+    <path class="t" fill="none" d="M60 92V96M60 96Q54 102 48 97M60 96Q66 102 72 97"/>
+    <path class="t" fill="none" stroke-width="1.3" d="M38 98L19 95M38 102L18 105M82 98L101 95M82 102L102 105"/>
+    <use href="#hat" transform="translate(65 52) rotate(9) scale(.66)"/></g><g transform="translate(69 5) scale(0.76)" filter="url(#sticker)">
+    <path class="o" fill="url(#f_gris1)" d="M20 178C20 124 38 106 60 106C82 106 100 124 100 178Z"/>
+    
+    <path class="o" fill="#A6AEB7" d="M27 66L19 20L57 44Z"/><path class="o" fill="#A6AEB7" d="M93 66L101 20L63 44Z"/>
+    <path fill="#F4B6BE" d="M30 57L25 33L47 46Z"/><path fill="#F4B6BE" d="M90 57L95 33L73 46Z"/>
+    <path class="o" fill="#A6AEB7" d="M29 80L15 87L30 96Z"/><path class="o" fill="#A6AEB7" d="M91 80L105 87L90 96Z"/>
+    <path class="o" fill="url(#f_gris1)" d="M60 45C84 45 98 59 98 77C98 98 82 111 60 111C38 111 22 98 22 77C22 59 36 45 60 45Z"/>
+    <path fill="none" stroke="#6B747E" stroke-width="2" stroke-linecap="round" opacity=".7" d="M28 80l6 1M27 86l7-1M92 80l-6 1M93 86l-7-1"/>
+    <ellipse cx="52" cy="96" rx="10.5" ry="7.5" fill="#F1F3F5"/><ellipse cx="68" cy="96" rx="10.5" ry="7.5" fill="#F1F3F5"/>
+    <ellipse cx="32" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/><ellipse cx="88" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/>
+    <ellipse cx="45" cy="74" rx="7" ry="8" fill="#7CC48A" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="45" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="47.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="42.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/><ellipse cx="75" cy="74" rx="7" ry="8" fill="#7CC48A" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="75" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="77.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="72.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/>
+    <path class="t" fill="#F28B9B" d="M55 86Q60 83 65 86Q63 91 60 92Q57 91 55 86Z"/>
+    <path class="t" fill="none" d="M60 92V96M60 96Q54 102 48 97M60 96Q66 102 72 97"/>
+    <path class="t" fill="none" stroke-width="1.3" d="M38 98L19 95M38 102L18 105M82 98L101 95M82 102L102 105"/>
+    <use href="#hat" transform="translate(65 52) rotate(9) scale(.66)"/></g><g transform="translate(267 5) scale(0.76)" filter="url(#sticker)">
+    <path class="o" fill="url(#f_gris2)" d="M20 178C20 124 38 106 60 106C82 106 100 124 100 178Z"/>
+    
+    <path class="o" fill="#7F8791" d="M27 66L19 20L57 44Z"/><path class="o" fill="#7F8791" d="M93 66L101 20L63 44Z"/>
+    <path fill="#EAA5AF" d="M30 57L25 33L47 46Z"/><path fill="#EAA5AF" d="M90 57L95 33L73 46Z"/>
+    <path class="o" fill="#7F8791" d="M29 80L15 87L30 96Z"/><path class="o" fill="#7F8791" d="M91 80L105 87L90 96Z"/>
+    <path class="o" fill="url(#f_gris2)" d="M60 45C84 45 98 59 98 77C98 98 82 111 60 111C38 111 22 98 22 77C22 59 36 45 60 45Z"/>
+    <path fill="none" stroke="#444B54" stroke-width="2" stroke-linecap="round" opacity=".7" d="M28 80l6 1M27 86l7-1M92 80l-6 1M93 86l-7-1"/>
+    <ellipse cx="52" cy="96" rx="10.5" ry="7.5" fill="#DADEE3"/><ellipse cx="68" cy="96" rx="10.5" ry="7.5" fill="#DADEE3"/>
+    <ellipse cx="32" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/><ellipse cx="88" cy="91" rx="6" ry="3.6" fill="#F2928A" opacity=".45"/>
+    <ellipse cx="45" cy="74" rx="7" ry="8" fill="#F2D66B" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="45" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="47.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="42.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/><ellipse cx="75" cy="74" rx="7" ry="8" fill="#F2D66B" stroke="#3B2A24" stroke-width="1.4"/><ellipse cx="75" cy="74" rx="3.6" ry="6.2" fill="#15121A"/><circle cx="77.6" cy="70.6" r="2.4" fill="#fff"/><circle cx="72.4" cy="77.6" r="1.1" fill="#fff" opacity=".8"/>
+    <path class="t" fill="#F28B9B" d="M55 86Q60 83 65 86Q63 91 60 92Q57 91 55 86Z"/>
+    <path class="t" fill="none" d="M60 92V96M60 96Q54 102 48 97M60 96Q66 102 72 97"/>
+    <path class="t" fill="none" stroke-width="1.3" d="M38 98L19 95M38 102L18 105M82 98L101 95M82 102L102 105"/>
+    <use href="#hat" transform="translate(55 52) rotate(-9) scale(.66)"/></g><g transform="translate(3 10) scale(0.76)" filter="url(#sticker)">
+    <path class="o" fill="url(#f_golden)" d="M12 178C12 120 32 102 60 102C88 102 108 120 108 178Z"/>
+    <path class="o" fill="#C98A38" d="M34 58C15 53 6 84 13 106C18 119 35 114 39 99C43 84 43 66 34 58Z"/>
+    <path class="o" fill="#C98A38" d="M86 58C105 53 114 84 107 106C102 119 85 114 81 99C77 84 77 66 86 58Z"/>
+    <path fill="#8F5A1E" opacity=".55" d="M29 70C22 86 22 100 28 109C33 102 35 90 35 77Z"/>
+    <path fill="#8F5A1E" opacity=".55" d="M91 70C98 86 98 100 92 109C87 102 85 90 85 77Z"/>
+    <path class="o" fill="url(#f_golden)" d="M60 40C83 40 95 56 95 76C95 97 80 109 60 109C40 109 25 97 25 76C25 56 37 40 60 40Z"/>
+    <ellipse cx="60" cy="92" rx="19" ry="15" fill="#FCE9C6"/>
+    <ellipse cx="35" cy="87" rx="6" ry="3.6" fill="#F2928A" opacity=".4"/><ellipse cx="85" cy="87" rx="6" ry="3.6" fill="#F2928A" opacity=".4"/>
+    <ellipse cx="46" cy="60" rx="4.6" ry="2.6" fill="#FADFA6" transform="rotate(-10 46 60)"/><ellipse cx="74" cy="60" rx="4.6" ry="2.6" fill="#FADFA6" transform="rotate(10 74 60)"/>
+    <ellipse cx="47" cy="70" rx="4.8" ry="5.6" fill="#2B1D16"/><circle cx="48.9" cy="67.6" r="2" fill="#fff"/><circle cx="45.4" cy="72.4" r="1" fill="#fff" opacity=".8"/><ellipse cx="73" cy="70" rx="4.8" ry="5.6" fill="#2B1D16"/><circle cx="74.9" cy="67.6" r="2" fill="#fff"/><circle cx="71.4" cy="72.4" r="1" fill="#fff" opacity=".8"/>
+    <use href="#dogMouth" transform="translate(60 91)"/>
+    <path class="o" fill="#2A1F1C" d="M51 80C51 75 69 75 69 80C69 86 63 90 60 90C57 90 51 86 51 80Z"/>
+    <ellipse cx="56" cy="78" rx="3.4" ry="1.7" fill="#fff" opacity=".6"/>
+    <path fill="none" stroke="#B8782A" stroke-width="1.8" stroke-linecap="round" d="M31 94q-3 3-1 7M37 97q-2 3 0 6M89 94q3 3 1 7M83 97q2 3 0 6M56 52q2 5 4 1M63 52q2 4 4 0"/>
+    <use href="#hat" transform="translate(63 53) rotate(-9) scale(.86)"/></g><g transform="translate(333 10) scale(0.76)" filter="url(#sticker)">
+    <path class="o" fill="url(#f_labrador)" d="M12 178C12 120 32 102 60 102C88 102 108 120 108 178Z"/>
+    <path class="o" fill="#232328" d="M34 58C15 53 6 84 13 106C18 119 35 114 39 99C43 84 43 66 34 58Z"/>
+    <path class="o" fill="#232328" d="M86 58C105 53 114 84 107 106C102 119 85 114 81 99C77 84 77 66 86 58Z"/>
+    <path fill="#0F0F12" opacity=".55" d="M29 70C22 86 22 100 28 109C33 102 35 90 35 77Z"/>
+    <path fill="#0F0F12" opacity=".55" d="M91 70C98 86 98 100 92 109C87 102 85 90 85 77Z"/>
+    <path class="o" fill="url(#f_labrador)" d="M60 40C83 40 95 56 95 76C95 97 80 109 60 109C40 109 25 97 25 76C25 56 37 40 60 40Z"/>
+    <ellipse cx="60" cy="92" rx="19" ry="15" fill="#6F6F7A"/>
+    <ellipse cx="35" cy="87" rx="6" ry="3.6" fill="#F2928A" opacity=".4"/><ellipse cx="85" cy="87" rx="6" ry="3.6" fill="#F2928A" opacity=".4"/>
+    <ellipse cx="46" cy="60" rx="4.6" ry="2.6" fill="#6A6A75" transform="rotate(-10 46 60)"/><ellipse cx="74" cy="60" rx="4.6" ry="2.6" fill="#6A6A75" transform="rotate(10 74 60)"/>
+    <ellipse cx="47" cy="70" rx="5.4" ry="6.2" fill="#5A341C"/><ellipse cx="47" cy="70" rx="4.0" ry="4.9" fill="#1A100B"/><circle cx="48.9" cy="67.6" r="2" fill="#fff"/><circle cx="45.4" cy="72.4" r="1" fill="#fff" opacity=".8"/><ellipse cx="73" cy="70" rx="5.4" ry="6.2" fill="#5A341C"/><ellipse cx="73" cy="70" rx="4.0" ry="4.9" fill="#1A100B"/><circle cx="74.9" cy="67.6" r="2" fill="#fff"/><circle cx="71.4" cy="72.4" r="1" fill="#fff" opacity=".8"/>
+    <use href="#dogMouth" transform="translate(60 91)"/>
+    <path class="o" fill="#0D0D10" d="M51 80C51 75 69 75 69 80C69 86 63 90 60 90C57 90 51 86 51 80Z"/>
+    <ellipse cx="56" cy="78" rx="3.4" ry="1.7" fill="#fff" opacity=".6"/>
+    <path fill="none" stroke="#15151A" stroke-width="1.8" stroke-linecap="round" d="M31 94q-3 3-1 7M37 97q-2 3 0 6M89 94q3 3 1 7M83 97q2 3 0 6M56 52q2 5 4 1M63 52q2 4 4 0"/>
+    <use href="#hat" transform="translate(63 53) rotate(9) scale(.86)"/></g>
+    </svg>
+  </div>
+
   <section id="home" aria-label="Sorteo">
     <div class="card">
       <div>
@@ -238,8 +358,14 @@ select:focus-visible, button:focus-visible {
           </select>
         </div>
       </div>
+      <div id="pinBox" hidden>
+        <label class="field" for="pin" id="pinLabel">Elegí un PIN de 4 números</label>
+        <div class="input-wrap">
+          <input id="pin" class="input pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="4 números">
+        </div>
+      </div>
       <button id="reveal" class="btn" type="button" disabled>Revelar mi amigo invisible</button>
-      <p class="note">Elegí solo tu propio nombre. Una vez revelado, no se puede repetir.</p>
+      <p id="note" class="note">Elegí solo tu propio nombre. Con tu PIN vas a poder volver a ver tu resultado.</p>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </div>
 
@@ -253,6 +379,8 @@ select:focus-visible, button:focus-visible {
       <button id="resetOpen" class="link-btn" type="button">Reiniciar sorteo</button>
       <div id="confirm" class="confirm" hidden>
         <p><strong>¿Empezar un sorteo nuevo?</strong> Se borra la asignación actual y todos vuelven a poder participar.</p>
+        <input id="clave" class="input" type="password" autocomplete="off" placeholder="Clave de reinicio" aria-label="Clave de reinicio">
+        <p id="resetMsg" class="reset-msg" role="alert"></p>
         <div class="row">
           <button id="resetNo" class="btn green" type="button">Cancelar</button>
           <button id="resetYes" class="btn ghost" type="button">Sí, reiniciar</button>
@@ -265,16 +393,16 @@ select:focus-visible, button:focus-visible {
     <div id="confetti" class="confetti" aria-hidden="true"></div>
     <p class="kicker">¡Tu amigo invisible es…!</p>
     <p id="friend" class="friend" tabindex="-1"></p>
-    <p class="note">Guardá el secreto. Esta pantalla no se vuelve a mostrar.</p>
+    <p class="note">Guardá el secreto. Si lo olvidás, podés volver a verlo con tu nombre y tu PIN.</p>
     <button id="done" class="btn green" type="button">Listo, ocultar</button>
   </section>
 </main>
 
 <script>
 (function () {
-  var NAMES = [], rev = {}, loaded = false, busy = false, failed = false, sig = "", statusKind = "";
+  var NAMES = [], rev = {}, loaded = false, busy = false, failed = false, sig = "", statusKind = "", resetOk = true;
   var $ = function (id) { return document.getElementById(id); };
-  var sel = $("who"), btn = $("reveal"), statusEl = $("status");
+  var sel = $("who"), btn = $("reveal"), statusEl = $("status"), pinEl = $("pin");
 
   function setStatus(msg, kind) {
     statusEl.textContent = msg || "";
@@ -296,7 +424,7 @@ select:focus-visible, button:focus-visible {
       });
       var data = null;
       try { data = await r.json(); } catch (e) {}
-      if (!r.ok) throw { status: r.status, code: (data && data.error) || "servidor" };
+      if (!r.ok) throw { status: r.status, code: (data && data.error) || "servidor", data: data || {} };
       return data;
     } finally { clearTimeout(t); }
   }
@@ -307,6 +435,7 @@ select:focus-visible, button:focus-visible {
       NAMES = d.nombres || [];
       rev = {};
       (d.reveladas || []).forEach(function (n) { rev[n] = true; });
+      resetOk = d.reinicioHabilitado !== false;
       loaded = true; failed = false;
       if (statusKind === "net") setStatus("");
     } catch (e) {
@@ -347,14 +476,24 @@ select:focus-visible, button:focus-visible {
         var o = document.createElement("option");
         o.value = n;
         o.textContent = rev[n] ? n + " (ya reveló)" : n;
-        if (rev[n]) o.disabled = true;
         sel.appendChild(o);
       });
-      sel.value = (keep && !rev[keep]) ? keep : "";
+      sel.value = NAMES.indexOf(keep) >= 0 ? keep : "";
     }
+    var name = sel.value, isRev = !!(name && rev[name]);
+    var pinOk = /^\d{4}$/.test(pinEl.value);
+    $("pinBox").hidden = !name;
+    $("pinLabel").textContent = isRev ? "Tu PIN" : "Elegí un PIN de 4 números";
+    pinEl.classList.toggle("masked", isRev);
+    $("note").textContent = isRev
+      ? "Ya reveló. Ingresá el PIN que elegiste para ver tu resultado otra vez."
+      : "Elegí solo tu propio nombre. Con tu PIN vas a poder volver a ver tu resultado.";
     sel.disabled = !loaded || busy;
-    btn.disabled = !loaded || busy || !sel.value || !!rev[sel.value];
-    btn.textContent = busy ? "Sorteando…" : "Revelar mi amigo invisible";
+    pinEl.disabled = busy;
+    btn.disabled = !loaded || busy || !name || !pinOk;
+    btn.textContent = busy
+      ? (isRev ? "Buscando…" : "Sorteando…")
+      : (isRev ? "Ver mi resultado otra vez" : "Revelar mi amigo invisible");
     if (loaded && NAMES.length && done.length === NAMES.length && !busy && !statusEl.textContent) {
       setStatus("Todos ya descubrieron a su amigo invisible.", "ok");
     }
@@ -382,6 +521,7 @@ select:focus-visible, button:focus-visible {
   function hideResult() {
     $("friend").textContent = "";
     $("confetti").textContent = "";
+    pinEl.value = "";
     $("result").hidden = true;
     $("home").hidden = false;
     sel.value = "";
@@ -389,44 +529,99 @@ select:focus-visible, button:focus-visible {
     refresh();
   }
 
+  function setResetMsg(m) { $("resetMsg").textContent = m || ""; }
+
   async function onReveal() {
-    var name = sel.value;
-    if (!name || busy) return;
+    var name = sel.value, pin = pinEl.value;
+    if (!name || busy || !/^\d{4}$/.test(pin)) return;
+    var ver = !!rev[name];
     busy = true; setStatus(""); render();
     try {
-      var d = await api("POST", { accion: "revelar", nombre: name });
+      var d = await api("POST", { accion: ver ? "ver" : "revelar", nombre: name, pin: pin });
       rev[name] = true;
+      pinEl.value = "";
       showResult(d.amigo);
     } catch (e) {
-      var c = e && e.code;
-      if (c === "ya") { rev[name] = true; setStatus("Ese nombre ya reveló su resultado."); }
-      else if (c === "sin_base") setStatus("El sorteo todavía no está configurado en el servidor.");
-      else setStatus("No se pudo completar. Revisá tu conexión y probá de nuevo.");
+      var c = e && e.code, x = (e && e.data) || {};
+      if (c === "ya") {
+        rev[name] = true; pinEl.value = "";
+        setStatus("Ese nombre ya reveló su resultado. Ingresá su PIN para volver a verlo.");
+      } else if (c === "pin_incorrecto") {
+        pinEl.value = "";
+        setStatus(x.restantes > 0
+          ? "PIN incorrecto. Te quedan " + x.restantes + (x.restantes === 1 ? " intento." : " intentos.")
+          : "PIN incorrecto. Se bloqueó por 15 minutos.");
+      } else if (c === "bloqueado") {
+        pinEl.value = "";
+        setStatus("Demasiados intentos fallidos. Probá de nuevo en " + (x.minutos || 15) + " min.");
+      } else if (c === "no_revelo") {
+        rev[name] = false;
+        setStatus("Todavía no revelaste tu resultado. Elegí un PIN y tocá el botón.");
+      } else if (c === "sin_pin") {
+        setStatus("Ese resultado se reveló antes de que existieran los PIN. Hay que reiniciar el sorteo.");
+      } else if (c === "pin") {
+        setStatus("El PIN tiene que ser de 4 números.");
+      } else if (c === "sin_base") {
+        setStatus("El sorteo todavía no está configurado en el servidor.");
+      } else {
+        setStatus("No se pudo completar. Revisá tu conexión y probá de nuevo.");
+      }
     } finally {
       busy = false; render();
     }
   }
 
   async function onReset() {
+    var clave = $("clave").value;
     if (busy) return;
-    busy = true; $("confirm").hidden = true; setStatus(""); render();
+    if (!clave) { setResetMsg("Escribí la clave de reinicio."); return; }
+    busy = true; setResetMsg(""); setStatus(""); render();
     try {
-      await api("POST", { accion: "reiniciar" });
+      await api("POST", { accion: "reiniciar", clave: clave });
       rev = {};
+      $("clave").value = ""; pinEl.value = ""; sel.value = "";
+      $("confirm").hidden = true;
       setStatus("Sorteo reiniciado. Todos pueden volver a participar.", "ok");
     } catch (e) {
-      setStatus("No se pudo reiniciar. Probá de nuevo.");
+      var c = e && e.code, x = (e && e.data) || {};
+      $("clave").value = "";
+      if (c === "clave_incorrecta") {
+        setResetMsg(x.restantes > 0
+          ? "Clave incorrecta. Te quedan " + x.restantes + (x.restantes === 1 ? " intento." : " intentos.")
+          : "Clave incorrecta. Se bloqueó por 15 minutos.");
+      } else if (c === "bloqueado") {
+        setResetMsg("Demasiados intentos fallidos. Probá de nuevo en " + (x.minutos || 15) + " min.");
+      } else if (c === "reinicio_deshabilitado") {
+        setResetMsg("El reinicio está deshabilitado: falta configurar CLAVE_REINICIO en Vercel.");
+      } else {
+        setResetMsg("No se pudo reiniciar. Probá de nuevo.");
+      }
     } finally {
       busy = false; render();
     }
   }
 
-  sel.addEventListener("change", render);
+  sel.addEventListener("change", function () {
+    pinEl.value = ""; setStatus(""); render();
+    if (sel.value) pinEl.focus();
+  });
+  pinEl.addEventListener("input", function () {
+    pinEl.value = pinEl.value.replace(/\D/g, "").slice(0, 4);
+    render();
+  });
+  pinEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); onReveal(); } });
   btn.addEventListener("click", onReveal);
   $("done").addEventListener("click", hideResult);
-  $("resetOpen").addEventListener("click", function () { $("confirm").hidden = false; });
-  $("resetNo").addEventListener("click", function () { $("confirm").hidden = true; });
+  $("resetOpen").addEventListener("click", function () {
+    $("confirm").hidden = false;
+    setResetMsg(resetOk ? "" : "El reinicio está deshabilitado: falta configurar CLAVE_REINICIO en Vercel.");
+    $("clave").focus();
+  });
+  $("resetNo").addEventListener("click", function () {
+    $("confirm").hidden = true; $("clave").value = ""; setResetMsg("");
+  });
   $("resetYes").addEventListener("click", onReset);
+  $("clave").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); onReset(); } });
 
   // Mantiene el avance al día entre los celulares sin recargar.
   setInterval(function () {
